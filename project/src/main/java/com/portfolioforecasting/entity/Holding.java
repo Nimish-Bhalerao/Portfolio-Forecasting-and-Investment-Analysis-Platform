@@ -49,8 +49,9 @@ public class Holding {
 
     @PrePersist
     public void onCreate() {
-
-        purchaseDate = LocalDate.now();
+        if (purchaseDate == null) {
+            purchaseDate = LocalDate.now();
+        }
     }
 
 }

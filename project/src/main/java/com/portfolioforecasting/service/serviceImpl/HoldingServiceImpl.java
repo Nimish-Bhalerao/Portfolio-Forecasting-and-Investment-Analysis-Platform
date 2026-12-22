@@ -34,6 +34,7 @@ public class HoldingServiceImpl implements HoldingService {
                 .companyName(request.getCompanyName())
                 .quantity(request.getQuantity())
                 .buyPrice(request.getBuyPrice())
+                .purchaseDate(request.getPurchaseDate())
                 .portfolio(portfolio)
                 .build();
 
@@ -64,6 +65,9 @@ public class HoldingServiceImpl implements HoldingService {
         existingHolding.setCompanyName(request.getCompanyName());
         existingHolding.setQuantity(request.getQuantity());
         existingHolding.setBuyPrice(request.getBuyPrice());
+        if (request.getPurchaseDate() != null) {
+            existingHolding.setPurchaseDate(request.getPurchaseDate());
+        }
 
         if (request.getPortfolioId() != null) {
             Portfolio portfolio = portfolioRepository.findById(request.getPortfolioId())

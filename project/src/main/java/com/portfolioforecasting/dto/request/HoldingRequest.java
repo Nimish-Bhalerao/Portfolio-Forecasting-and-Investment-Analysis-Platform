@@ -1,6 +1,7 @@
 package com.portfolioforecasting.dto.request;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,5 +22,6 @@ public class HoldingRequest {
     private Integer quantity;
     private BigDecimal buyPrice;
     private Long portfolioId;
+    private LocalDate purchaseDate;
 }
 
